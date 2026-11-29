@@ -13,6 +13,7 @@ export interface Category {
   image: string;
   href: string;
   accent: 'navy' | 'orange'; // card rules + button colour on /portfolio-top/
+  hidden?: boolean; // left out everywhere (e.g. while its page doesn't exist yet)
 }
 
 export const categories: Category[] = [
@@ -51,11 +52,17 @@ export const categories: Category[] = [
     summary:
       'バリュービルドはグループ会社を介し、日本国内に賃貸マンション、高齢者向けマンション、ブティックホテル、歴史的建造物、駐車スペースなど多くの不動産を所有しています。',
     image: '/images/photos/vb-006.jpg',
-    // As on the original, this links to a page that does not exist yet (404).
+    // The page doesn't exist yet (404 on the original too), so the category
+    // is hidden on /portfolio-top/ and in the "Other Categories" cards.
+    // Remove `hidden` once /real-estate/ exists.
     href: '/real-estate/',
     accent: 'orange',
+    hidden: true,
   },
 ];
+
+/** Categories to show (without the hidden ones). */
+export const shownCategories = categories.filter((c) => !c.hidden);
 
 // --- Technologies & Lifestyle --------------------------------------------
 // One list per region, shown in the same grid on every screen size.

@@ -42,6 +42,7 @@ const icons: Record<string, string> = {
     {
       cards.map((card) => {
         const category = categories.find((c) => c.key === card.key)!;
+        if (category.hidden) return null; // e.g. Real Estate, until its page exists
         const vars = [`--px: ${card.padX}px`, card.padPhone && `--pr-phone: ${card.padPhone[0]}px; --pl-phone: ${card.padPhone[1]}px`, '--reveal-delay: 200ms']
           .filter(Boolean)
           .join('; ');
@@ -85,9 +86,11 @@ const icons: Record<string, string> = {
     }
 
     // Desktop: equal-height cards side by side; stacked below 981px.
+    // (Centred, so the row still looks balanced when a category is hidden.)
     &__row {
       @include desktop {
         align-items: stretch;
+        justify-content: center;
       }
     }
 
