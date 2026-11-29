@@ -118,11 +118,11 @@ export interface Partner {
 }
 
 const partner = {
-  northEast: { name: 'ノースイースト・キャピタルマネジメント株式会社', logo: '/images/partners/north-east-capital.jpg', url: 'http://northeast-cm.com' },
+  northEast: { name: 'ノースイースト・キャピタルマネジメント株式会社', logo: '/images/partners/north-east-capital.jpg', url: 'https://northeast-cm.com/' },
   kiraku: { name: '株式会社Kiraku', logo: '/images/partners/kiraku.jpg', url: 'https://kiraku.io/' },
   venturous: { name: 'Venturous Group', logo: '/images/partners/venturous-group.jpg', url: 'https://www.venturousgroup.com/' },
   odyssey: { name: 'Odyssey Group', logo: '/images/partners/odyssey.png' },
-  yes: { name: '株式会社YES HOKKAIDO', logo: '/images/partners/yes-hokkaido.jpeg', url: 'http://www.yeshokkaidorealestate.com/index.html?language=ja' },
+  yes: { name: '株式会社YES HOKKAIDO', logo: '/images/partners/yes-hokkaido.jpeg', url: 'https://www.yeshokkaidorealestate.com/?lang=ja' },
   wayfarer: { name: 'Wayfarer', logo: '/images/partners/wayfarer.jpg' },
   pegasus: { name: 'Pegasus Capital', logo: '/images/partners/pegasus.jpg' },
 } satisfies Record<string, Partner>;

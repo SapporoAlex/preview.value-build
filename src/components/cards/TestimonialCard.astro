@@ -13,7 +13,7 @@ interface Props {
 const { testimonial, id } = Astro.props;
 ---
 
-<div class:list={['testimonial mod', `testimonial--${testimonial.theme}`]}>
+<div class:list={['testimonial mod', `testimonial--${testimonial.theme}`]} data-reveal="fold">
   <div class:list={{ 'hide-tablet': testimonial.emptyOnTablet }}>
     <p class="testimonial__who"><b>{testimonial.company}<br />{testimonial.person}</b></p>
     <div class="testimonial__body">

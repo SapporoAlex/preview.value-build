@@ -12,7 +12,7 @@ const Tag = company.url ? 'a' : 'div';
 const link = company.url ? { href: company.url, target: '_blank', rel: 'noopener' } : {};
 ---
 
-<Tag class="photo-card" {...link}>
+<Tag class="photo-card" {...link} data-reveal="fade">
   <img class="photo-card__image" src={company.image} alt="" width="550" height="367" loading="lazy" />
   <h4 class="photo-card__name">{company.name}</h4>
   <div class="photo-card__text">

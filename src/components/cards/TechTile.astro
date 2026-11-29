@@ -23,19 +23,27 @@ const vars = [
 ]
   .filter(Boolean)
   .join('; ');
+
+// Without a url (company website gone) the card is not a link.
+const Tag = c.url ? 'a' : 'div';
+const link = c.url ? { href: c.url, target: '_blank', rel: 'noopener', 'aria-label': c.name } : {};
 ---
 
-<a class="tech-tile" href={c.url} target="_blank" rel="noopener" style={vars} aria-label={c.name}>
-  <span class="tech-tile__logo">{c.logo && <img src={c.logo.src} alt="" loading="lazy" />}</span>
-</a>
+<Tag class="tech-tile" style={vars} {...link}>
+  <span class="tech-tile__logo">{c.logo && <img src={c.logo.src} alt={c.url ? '' : c.name} loading="lazy" />}</span>
+</Tag>
 <p class:list={['tech-tile__label', `tech-tile__label--${c.color}`, { 'tech-tile__label--compact': compact }]} style={vars}>
   <Lines text={c.label} />
 </p>
 
 <style lang="scss">
+  // All cards share one height (the bottom rows' 156px) with the logo centred,
+  // so the label pills line up now that the cards have logos again.
   .tech-tile {
-    display: block;
-    height: var(--h, auto);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--h, 156px);
     padding: var(--pt) var(--px, 20px) var(--pb);
     box-shadow: 0 2px 12px rgba($color-black, 0.3);
 
@@ -43,15 +51,18 @@ const vars = [
     // itself (Divi behaviour). An empty logo slot still takes up 17px.
     &__logo {
       display: block;
+      width: 100%;
       max-width: var(--natural, none);
       min-height: 17px;
-      margin: 0 auto 30px;
+      margin: 0 auto;
       line-height: 0;
       filter: saturate(0%);
 
       img {
         width: var(--logo-w, 71%);
+        max-height: 100px; // keeps tall logos (Venturous) inside the card
         margin: 0 auto;
+        object-fit: contain;
       }
     }
 

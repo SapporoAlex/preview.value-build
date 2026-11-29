@@ -32,18 +32,18 @@ const dims = (src: string) => ({ width: sizes[src]?.[0], height: sizes[src]?.[1]
       {
         project.sideImages.map((src, i) =>
           src ? (
-            <div class="mod project__side">
+            <div class="mod project__side" data-reveal="fade">
               <img src={src} alt="" {...dims(src)} loading="lazy" />
             </div>
           ) : (
-            <div class:list={['mod project__missing', { 'project__missing--up': i === 1 }]} aria-hidden="true" />
+            <div class:list={['mod project__missing', { 'project__missing--up': i === 1 }]} aria-hidden="true" data-reveal="fade" />
           ),
         )
       }
-      <div class:list={['mod project__line', { 'project__line--first': first }]} aria-hidden="true"></div>
+      <div class:list={['mod project__line', { 'project__line--first': first }]} aria-hidden="true" data-reveal="line" style="--reveal-duration: 900ms; --reveal-delay: 700ms"></div>
     </div>
     <div class="col col-1-2">
-      <div class="mod project__main"><img src={project.image} alt="" width={width} height={height} loading="lazy" /></div>
+      <div class="mod project__main" data-reveal="slide"><img src={project.image} alt="" width={width} height={height} loading="lazy" /></div>
       <h3 class="mod project__title">{project.title}</h3>
       <div class="mod project__text">
         {project.paragraphs.map((p) => <p>{p}</p>)}
@@ -56,12 +56,12 @@ const dims = (src: string) => ({ width: sizes[src]?.[0], height: sizes[src]?.[1]
   <div class="row project__row-m hide-desktop">
     <div class="col col-1-2 col--empty"></div>
     <div class="col col-1-2">
-      <div class="mod project__main-m"><img src={project.image} alt="" width={width} height={height} loading="lazy" /></div>
-      <div class:list={['mod project__second', { 'project__second--wide': first }]}>
+      <div class="mod project__main-m" data-reveal="fade"><img src={project.image} alt="" width={width} height={height} loading="lazy" /></div>
+      <div class:list={['mod project__second', { 'project__second--wide': first }]} data-reveal="fade">
         {project.mobileImages[0] ? <img src={project.mobileImages[0]} alt="" {...dims(project.mobileImages[0])} loading="lazy" /> : <span class="project__gap" />}
       </div>
-      <div class="mod project__line-m" aria-hidden="true"></div>
-      <div class="mod project__third">
+      <div class="mod project__line-m" aria-hidden="true" data-reveal="fade" style="--reveal-duration: 250ms; --reveal-delay: 700ms"></div>
+      <div class="mod project__third" data-reveal="fade">
         {project.mobileImages[1] ? <img src={project.mobileImages[1]} alt="" {...dims(project.mobileImages[1])} loading="lazy" /> : <span class="project__gap" />}
       </div>
       <h3 class="mod project__title project__title--m"><Lines text={project.titleMobile ?? project.title} /></h3>

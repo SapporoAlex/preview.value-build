@@ -14,10 +14,10 @@ const { feature, minHeight } = Astro.props;
 ---
 
 <section class="sec feature hide-tablet hide-phone" id={feature.id} style={minHeight ? `min-height: ${minHeight}` : undefined}>
-  <div class="row feature__head">
+  <div class="row feature__head" data-reveal="flip">
     <div class="col col-4-4">
       <p class="mod feature__headline"><Lines text={feature.headline} /></p>
-      <div class="mod feature__line" aria-hidden="true"></div>
+      <div class="mod feature__line" aria-hidden="true" data-reveal="line" style="--reveal-duration: 900ms; --reveal-delay: 700ms"></div>
     </div>
   </div>
   <div class="row feature__body">

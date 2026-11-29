@@ -63,9 +63,15 @@ export const categories: Category[] = [
 //   tablet + phone → techMobile / techOverseasMobile (2 columns)
 // with slightly different companies and labels in each, so both are listed.
 //
-// Most logos on the original are missing (404). Those companies have no
+// Most logos on the original are missing (404). They were replaced with each
+// company's current logo, taken from its own website (Nov 2026). Companies
+// without a usable logo (text-only, or the company's site is gone) have no
 // `logo`, which leaves the empty white card the original shows. To add a
 // logo later, put the file in public/images/tech/ and set `logo`.
+//
+// `url` is left out for companies whose website no longer exists
+// (Chronogist, ハイブリッド/Go Nutting, Social Impact/SIPS); their card is
+// then shown without a link.
 //
 // Style values (paddings, fixed heights, label gaps) reproduce the original's
 // individual card settings.
@@ -80,7 +86,7 @@ export interface TechLogo {
 
 export interface TechCard {
   name: string;
-  url: string;
+  url?: string; // omitted when the company's website is gone
   logo?: TechLogo;
   label: string; // "\n" = line break
   color: PillColor;
@@ -100,45 +106,59 @@ const logos = {
   zeroone: { src: '/images/tech/zeroone.png', natural: 456 },
   logNote: { src: '/images/tech/log-note.png', natural: 422 },
   venturous: { src: '/images/tech/venturous.png', natural: 640 },
+  doublel: { src: '/images/tech/doublel.png', natural: 350, width: 45 },
+  faryeast: { src: '/images/tech/faryeast.png', natural: 600, width: 60 },
+  kudan: { src: '/images/tech/kudan.png', natural: 429 },
+  seekersbase: { src: '/images/tech/seekersbase.svg', natural: 400 },
+  updata: { src: '/images/tech/updata.png', natural: 522, width: 45 },
+  wonderstorage: { src: '/images/tech/wonderstorage.png', natural: 312 },
+  fussy: { src: '/images/tech/fussy.png', natural: 600 },
+  oshicoco: { src: '/images/tech/oshicoco.svg', natural: 433 },
+  ailead: { src: '/images/tech/ailead.png', natural: 600 },
+  clara: { src: '/images/tech/clara.png', natural: 276 },
+  dash: { src: '/images/tech/dash.svg', natural: 300, width: 50 },
+  lynk: { src: '/images/tech/lynk.png', natural: 600 },
+  trybe: { src: '/images/tech/trybe.png', natural: 600, width: 50 },
+  wizpresso: { src: '/images/tech/wizpresso.svg', natural: 400 },
 } satisfies Record<string, TechLogo>;
 
 // Desktop, "In Japan": one array per row of five.
 export const techDesktop: TechCard[][] = [
   [
-    { name: 'Chronogist', url: 'https://www.chronowis.science/', label: 'プラットフォーム', color: 'navy' },
+    { name: 'Chronogist', label: 'プラットフォーム', color: 'navy' },
     // (Clara Online is in this row on the original but hidden on desktop.)
     { name: 'CO&CO', url: 'https://coandco.jp/', logo: logos.co, label: '教育／コミュニティ', color: 'teal', gap: 19 },
-    { name: 'ダブルエル', url: 'https://doublel.co.jp/', label: 'コンテンツビジネス / 製造業', color: 'navy', gap: 19 },
-    { name: 'Far Yeast Brewing', url: 'https://faryeast.com/', label: '飲料製造業', color: 'orange', noGutter: true },
-    { name: 'ハイブリッド', url: 'https://gonutting.com/', label: 'EC / 菓子製造業', color: 'teal' },
+    { name: 'ダブルエル', url: 'https://doublel.co.jp/', logo: logos.doublel, label: 'コンテンツビジネス / 製造業', color: 'navy', gap: 19 },
+    { name: 'Far Yeast Brewing', url: 'https://faryeast.com/', logo: logos.faryeast, label: '飲料製造業', color: 'orange', noGutter: true },
+    { name: 'ハイブリッド', label: 'EC / 菓子製造業', color: 'teal' },
   ],
   [
     { name: 'Job Lab', url: 'https://job-lab.co.jp/', logo: logos.joblab, label: '人事プラットフォーム\nコンサルティング', color: 'navy' },
-    { name: 'Kudan', url: 'https://www.kudan.io/', label: 'ディープテクノロジー', color: 'orange', gap: 19 },
-    { name: 'SeekersBase', url: 'http://seekersbase.com/', label: 'DX / プラットフォーム', color: 'teal' },
-    { name: 'Social Impact', url: 'https://sipsgroup.co.jp/', label: 'SDG s\nインベストメントファーム', color: 'orange', gap: 19 },
-    { name: 'アップデータ', url: 'https://www.updata.co.jp/', label: 'ソフトウェア\nクラウドサービス', color: 'teal', gap: 19 },
+    { name: 'Kudan', url: 'https://www.kudan.io/jp/', logo: logos.kudan, label: 'ディープテクノロジー', color: 'orange', gap: 19 },
+    { name: 'SeekersBase', url: 'http://seekersbase.com/', logo: logos.seekersbase, label: 'DX / プラットフォーム', color: 'teal' },
+    { name: 'Social Impact', label: 'SDG s\nインベストメントファーム', color: 'orange', gap: 19 },
+    { name: 'アップデータ', url: 'https://www.updata.co.jp/', logo: logos.updata, label: 'ソフトウェア\nクラウドサービス', color: 'teal', gap: 19 },
   ],
   [
     { name: 'ウタゴエ', url: 'https://www.utagoe.com/jp/', label: 'AI / ディープラーニング', color: 'navy', height: 156 },
-    { name: 'Wonder Storage Holdings', url: 'https://wonderstorage-h.jp/', label: '福祉事業 / IT', color: 'orange', gap: 19 },
+    { name: 'Wonder Storage Holdings', url: 'https://wonderstorage-h.jp/', logo: logos.wonderstorage, label: '福祉事業 / IT', color: 'orange', gap: 19 },
     { name: 'デンタライト', url: 'https://dentalight.co.jp/', logo: logos.dental, label: 'SaaS/歯科医院管理システム', color: 'teal', pad: [69, 40] },
     { name: 'BPM', url: 'https://bpm-gr.co.jp/', logo: logos.construction, label: 'DX/建築及び\n工場関連管理システム', color: 'navy', pad: [55, 40] },
     { name: 'ZeroOne', url: 'https://zeroone-1.com', logo: logos.zeroone, label: 'デジタルツイン\nソリューションシステム', color: 'orange', pad: [55, 40], gap: 19 },
   ],
   [
-    { name: 'Fussy', url: 'https://fussy-inc.com/', label: 'ファンダムプラットフォーム', color: 'navy', height: 157 },
-    { name: 'Oshicoco', url: 'https://oshicoco.co.jp/', label: '推し活コンサル／EC', color: 'orange', height: 156, gap: 19 },
+    { name: 'Fussy', url: 'https://fussy-inc.com/', logo: logos.fussy, label: 'ファンダムプラットフォーム', color: 'navy', height: 157 },
+    { name: 'Oshicoco', url: 'https://oshicoco.co.jp/', logo: logos.oshicoco, label: '推し活コンサル／EC', color: 'orange', height: 156, gap: 19 },
     { name: 'Log Note', url: 'https://www.log-note.jp/', logo: { ...logos.logNote, width: 88 }, label: '電子レシート', color: 'teal', pad: [69, 40], height: 156 },
-    { name: 'ailead', url: 'https://www.ailead.app/', label: 'セールスエネーブルメント\nSaaS', color: 'navy', pad: [55, 40], height: 157 },
+    { name: 'ailead', url: 'https://www.ailead.app/', logo: logos.ailead, label: 'セールスエネーブルメント\nSaaS', color: 'navy', pad: [55, 40], height: 157 },
   ],
 ];
 
 export const techOverseasDesktop: TechCard[] = [
-  { name: 'Dash', url: 'https://www.dash.co/en/', label: 'レンタルハウス\nプラットフォーム', color: 'teal', height: 156, gap: 15 },
-  { name: 'Lynk', url: 'https://lynk.global/', label: 'フリーランサー\nマッチングプラットフォーム', color: 'navy', height: 156, gap: 15 },
-  { name: 'Trybe', url: 'https://www.trybehk.com/', label: 'スポーツジム', color: 'orange', height: 156, gap: 15, compact: true },
-  { name: 'Wizpresso', url: 'https://wizpresso.com/', label: 'AI／DX', color: 'teal', height: 156, gap: 15, compact: true },
+  { name: 'Dash', url: 'https://www.dash.co/en', logo: logos.dash, label: 'レンタルハウス\nプラットフォーム', color: 'teal', height: 156, gap: 15 },
+  { name: 'Lynk', url: 'https://www.lynk.global/', logo: logos.lynk, label: 'フリーランサー\nマッチングプラットフォーム', color: 'navy', height: 156, gap: 15 },
+  { name: 'Trybe', url: 'https://www.trybehk.com/', logo: logos.trybe, label: 'スポーツジム', color: 'orange', height: 156, gap: 15, compact: true },
+  { name: 'Wizpresso', url: 'https://wizpresso.com/', logo: logos.wizpresso, label: 'AI／DX', color: 'teal', height: 156, gap: 15, compact: true },
   {
     name: 'Venturous Group',
     url: 'https://www.venturousgroup.com/',
@@ -156,7 +176,7 @@ export const techOverseasDesktop: TechCard[] = [
 // Tablet + phone. Card types set the padding/height (see TechMobileItem.astro).
 export interface TechMobileItem {
   name: string;
-  url: string;
+  url?: string; // omitted when the company's website is gone
   logo?: TechLogo;
   card: 'a' | 'b' | 'c' | 'd' | 'e';
   cardGap?: number; // space below the card, default 30
@@ -173,26 +193,26 @@ export interface TechMobileItem {
 
 export const techMobile: { left: TechMobileItem[]; right: TechMobileItem[] } = {
   left: [
-    { name: 'Chronogist', url: 'https://www.chronowis.science/', card: 'a', cardGap: 10, label: 'プラットフォーム', color: 'teal', labelPad: '10px 5px', labelPadPhone: '10px', labelHeight: 87, flushOnPhone: true },
+    { name: 'Chronogist', card: 'a', cardGap: 10, label: 'プラットフォーム', color: 'teal', labelPad: '10px 5px', labelPadPhone: '10px', labelHeight: 87, flushOnPhone: true },
     { name: 'CO&CO', url: 'https://coandco.jp/', logo: logos.co, card: 'a', label: '教育\nコミュニティ', color: 'orange', labelPad: '10px 15px' },
-    { name: 'Far Yeast Brewing', url: 'https://faryeast.com/', card: 'a', cardGap: 10, label: '飲料製造業', color: 'teal', labelPad: '10px 0', flushOnPhone: true },
+    { name: 'Far Yeast Brewing', url: 'https://faryeast.com/', logo: logos.faryeast, card: 'a', cardGap: 10, label: '飲料製造業', color: 'teal', labelPad: '10px 0', flushOnPhone: true },
     { name: 'Job Lab', url: 'https://job-lab.co.jp/', logo: logos.joblab, card: 'a', label: '人事プラットフォーム\nコンサルティング', color: 'orange', labelPad: '10px 5px' },
-    { name: 'SeekersBase', url: 'http://seekersbase.com/', card: 'a', label: 'DX\nプラットフォーム', color: 'teal', labelPad: '10px 15px' },
-    { name: 'Social Impact', url: 'https://sipsgroup.co.jp/', card: 'a', label: 'SDG sインベスト\nメントファーム', color: 'orange', labelPad: '10px 5px' },
+    { name: 'SeekersBase', url: 'http://seekersbase.com/', logo: logos.seekersbase, card: 'a', label: 'DX\nプラットフォーム', color: 'teal', labelPad: '10px 15px' },
+    { name: 'Social Impact', card: 'a', label: 'SDG sインベスト\nメントファーム', color: 'orange', labelPad: '10px 5px' },
     { name: 'ウタゴエ', url: 'https://www.utagoe.com/jp/', card: 'a', label: 'AI\nディープラーニング', color: 'teal', labelPad: '10px 5px' },
-    { name: 'Fussy', url: 'https://fussy-inc.com/', card: 'b', label: 'ファンダムプラットフォーム', color: 'orange', labelPad: '10px 5px' },
+    { name: 'Fussy', url: 'https://fussy-inc.com/', logo: logos.fussy, card: 'b', label: 'ファンダムプラットフォーム', color: 'orange', labelPad: '10px 5px' },
     { name: 'Log Note', url: 'https://www.log-note.jp/', logo: logos.logNote, card: 'b', label: '電子レシート', color: 'orange', labelPad: '10px 5px' },
   ],
   right: [
-    { name: 'クララオンライン', url: 'https://www.clara.co.jp', card: 'a', label: 'ネットサービス\nコンサルティング', color: 'orange', labelPad: '10px 5px' },
-    { name: 'ダブルエル', url: 'https://doublel.co.jp', card: 'a', wideShadow: true, label: 'コンテンツビジネス\n製造業', color: 'teal', labelPad: '10px 15px' },
-    { name: 'ハイブリッド', url: 'https://gonutting.com/', card: 'a', label: 'EC / 菓子製造業', color: 'orange', labelPad: '10px 0' },
-    { name: 'Kudan', url: 'https://www.kudan.io/jp/', card: 'a', label: 'ディープ\nテクノロジー', color: 'teal', labelPad: '10px 15px' },
-    { name: 'アップデータ', url: 'https://www.updata.co.jp/', card: 'a', label: 'ソフトウェア\nクラウドサービス', color: 'orange', labelPad: '10px 15px' },
-    { name: 'Wonder Storage Holdings', url: 'https://wonderstorage-h.jp/', card: 'a', label: '福祉事業\nIT', color: 'teal', labelPad: '10px 30px' },
+    { name: 'クララオンライン', url: 'https://www.clara.co.jp/', logo: logos.clara, card: 'a', label: 'ネットサービス\nコンサルティング', color: 'orange', labelPad: '10px 5px' },
+    { name: 'ダブルエル', url: 'https://doublel.co.jp/', logo: logos.doublel, card: 'a', wideShadow: true, label: 'コンテンツビジネス\n製造業', color: 'teal', labelPad: '10px 15px' },
+    { name: 'ハイブリッド', card: 'a', label: 'EC / 菓子製造業', color: 'orange', labelPad: '10px 0' },
+    { name: 'Kudan', url: 'https://www.kudan.io/jp/', logo: logos.kudan, card: 'a', label: 'ディープ\nテクノロジー', color: 'teal', labelPad: '10px 15px' },
+    { name: 'アップデータ', url: 'https://www.updata.co.jp/', logo: logos.updata, card: 'a', label: 'ソフトウェア\nクラウドサービス', color: 'orange', labelPad: '10px 15px' },
+    { name: 'Wonder Storage Holdings', url: 'https://wonderstorage-h.jp/', logo: logos.wonderstorage, card: 'a', label: '福祉事業\nIT', color: 'teal', labelPad: '10px 30px' },
     { name: 'BPM', url: 'https://bpm-gr.co.jp/', logo: logos.construction, card: 'c', label: 'DX/建築及び\n工場関連管理システム', color: 'orange', labelPad: '10px 5px' },
-    { name: 'Oshicoco', url: 'https://oshicoco.co.jp/', card: 'd', label: '推し活 コンサルティング／EC', color: 'teal', labelPad: '10px' },
-    { name: 'ailead', url: 'https://www.ailead.app/', card: 'd', label: 'セールスエネーブルメント\nSaaS', color: 'teal', labelPad: '10px', hideOnTablet: true },
+    { name: 'Oshicoco', url: 'https://oshicoco.co.jp/', logo: logos.oshicoco, card: 'd', label: '推し活 コンサルティング／EC', color: 'teal', labelPad: '10px' },
+    { name: 'ailead', url: 'https://www.ailead.app/', logo: logos.ailead, card: 'd', label: 'セールスエネーブルメント\nSaaS', color: 'teal', labelPad: '10px', hideOnTablet: true },
   ],
 };
 
@@ -200,12 +220,12 @@ export const techMobile: { left: TechMobileItem[]; right: TechMobileItem[] } = {
 // the original, and Wizpresso is labelled "スポーツジム" here.)
 export const techOverseasMobile: [TechMobileItem, TechMobileItem][] = [
   [
-    { name: 'Lynk', url: 'https://lynk.global/', card: 'b', label: 'フリーランス マッチングプラットフォーム', color: 'orange', labelPad: '10px', labelStyle: 'side' },
-    { name: 'Wizpresso', url: 'https://wizpresso.com/', card: 'd', label: 'スポーツジム', color: 'teal', labelPad: '10px 30px', labelStyle: 'side-low' },
+    { name: 'Lynk', url: 'https://www.lynk.global/', logo: logos.lynk, card: 'b', label: 'フリーランス マッチングプラットフォーム', color: 'orange', labelPad: '10px', labelStyle: 'side' },
+    { name: 'Wizpresso', url: 'https://wizpresso.com/', logo: logos.wizpresso, card: 'd', label: 'スポーツジム', color: 'teal', labelPad: '10px 30px', labelStyle: 'side-low' },
   ],
   [
-    { name: 'Trybe', url: 'https://www.trybehk.com/', card: 'e', cardGap: 10, label: 'スポーツジム', color: 'teal', labelPad: '10px 30px', labelStyle: 'side-low' },
-    { name: 'Dash', url: 'https://www.dash.co/en/', card: 'e', cardGap: 10, label: 'レンタルハウス\nプラットフォーム', color: 'orange', labelPad: '10px', labelStyle: 'side' },
+    { name: 'Trybe', url: 'https://www.trybehk.com/', logo: logos.trybe, card: 'e', cardGap: 10, label: 'スポーツジム', color: 'teal', labelPad: '10px 30px', labelStyle: 'side-low' },
+    { name: 'Dash', url: 'https://www.dash.co/en', logo: logos.dash, card: 'e', cardGap: 10, label: 'レンタルハウス\nプラットフォーム', color: 'orange', labelPad: '10px', labelStyle: 'side' },
   ],
 ];
 
@@ -223,7 +243,7 @@ export interface TourismCompany {
 export const tourismPortfolio: TourismCompany[] = [
   {
     name: '株式会社トラベル北海道',
-    url: 'https://yourtravelhokkaido.com/ja/',
+    url: 'https://yourtravelhokkaido.com/',
     image: '/images/tourism/travel-hokkaido.jpg',
     paragraphs: [
       'グループ会社が貸切バス事業を運営しており、インバウンド観光客のために、ワンストップの旅行サービスを提供しているのが特徴です。',
@@ -249,7 +269,7 @@ export const tourismPortfolio: TourismCompany[] = [
   },
   {
     name: 'STONE and IRON',
-    url: 'http://stoneandiron.jp',
+    url: 'https://stoneandiron.jp/',
     image: '/images/tourism/stone-and-iron.jpeg',
     paragraphs: [
       '小樽にあるカフェバー兼ゲストハウスです。小樽出身の青年が、東京やオーストラリア、シンガポールで修行し、長年の夢であったカフェバーを開業しました。',
@@ -258,7 +278,7 @@ export const tourismPortfolio: TourismCompany[] = [
   },
   {
     name: 'Kyoto Machiya福音',
-    url: 'https://kyotomachiyas.com/ja/当館について/',
+    url: 'https://kyotomachiyas.com/ja/kyoto-machiya-fukune-jp/',
     image: '/images/tourism/kyoto-machiya-fukune.jpg',
     imageSize: [1200, 800],
     paragraphs: [
@@ -267,7 +287,7 @@ export const tourismPortfolio: TourismCompany[] = [
   },
   {
     name: 'Kyoto Machiya 銭屋町',
-    url: 'https://kyotomachiyas.com/ja/zeniyacho-about/',
+    url: 'https://kyotomachiyas.com/ja/zeniyacho-jp/',
     image: '/images/tourism/kyoto-machiya-zeniya.jpg',
     paragraphs: [
       'バリュービルド関連の町家ホテル第2号である「Kyoto Machiya 銭屋町」。お風呂をテーマとした一棟貸しの宿で、各棟には内風呂と外風呂を完備しています。',
@@ -277,7 +297,7 @@ export const tourismPortfolio: TourismCompany[] = [
   },
   {
     name: '真狩焚き火キャンプ場',
-    url: 'http://takibi-camp.jp',
+    url: 'https://takibi-camp.jp/',
     image: '/images/tourism/takibi.jpg',
     paragraphs: [
       '北海道・羊蹄山の麓にある「手ぶらキャンプ」が楽しめるキャンプ場です。',
@@ -286,7 +306,7 @@ export const tourismPortfolio: TourismCompany[] = [
   },
   {
     name: 'Kitchen Garden及川農園',
-    url: 'http://kitchengardenjp.com',
+    url: 'https://kitchengardenjp.com/',
     image: '/images/tourism/kitchen-garden.jpg',
     paragraphs: [
       '北海道・ニセコ町にほど近い蘭越町にある、ファームステイが楽しめる農園です。',

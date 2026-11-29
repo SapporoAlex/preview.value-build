@@ -43,13 +43,13 @@ const blank = (n: number) => Array.from({ length: n }, () => ' ');
   <section class="sec hide-phone" aria-hidden="true"></section>
 
   <section class="sec portfolio" id="blurb-tabs">
-    <div class="row heading heading--first hide-tablet hide-phone">
+    <div class="row heading heading--first hide-tablet hide-phone" data-reveal="flip">
       <div class="col col-4-4">
         <h2 class="mod heading__title">Portfolio</h2>
         <p class="mod heading__subtitle">事例紹介</p>
       </div>
     </div>
-    <div class="row heading heading--first heading--mobile hide-desktop">
+    <div class="row heading heading--first heading--mobile hide-desktop" data-reveal="fade">
       <div class="col col-4-4">
         <h2 class="mod heading__title heading__title--small">Portfolio</h2>
         <p class="mod heading__subtitle">事例紹介</p>
@@ -69,13 +69,13 @@ const blank = (n: number) => Array.from({ length: n }, () => ' ');
   </section>
 
   <section class="sec connect">
-    <div class="row heading hide-tablet hide-phone">
+    <div class="row heading hide-tablet hide-phone" data-reveal="flip">
       <div class="col col-4-4">
         <h2 class="mod heading__title">Connect</h2>
         <p class="mod heading__subtitle">ネットワークの構築</p>
       </div>
     </div>
-    <div class="row heading hide-desktop">
+    <div class="row heading hide-desktop" data-reveal="flip">
       <div class="col col-4-4">
         <h2 class="mod heading__title heading__title--small">Connect</h2>
         <p class="mod heading__subtitle">ネットワークの構築</p>
@@ -83,20 +83,20 @@ const blank = (n: number) => Array.from({ length: n }, () => ' ');
     </div>
     <div class="row row--flex row--g2 connect__row hide-tablet hide-phone">
       <div class="col col-1-2 connect__image-col">
-        <div class="mod connect__image"><img src={tourismConnect.image} alt="" width="324" height="216" loading="lazy" /></div>
+        <div class="mod connect__image" data-reveal="slide"><img src={tourismConnect.image} alt="" width="324" height="216" loading="lazy" /></div>
       </div>
       <div class="col col-1-2 connect__text-col">
-        <h3 class="mod connect__title">{tourismConnect.title}</h3>
-        <div class="mod connect__text">{[...tourismConnect.paragraphs, ...blank(tourismConnect.blankLines)].map((p) => <p>{p}</p>)}</div>
+        <h3 class="mod connect__title" data-reveal="slide">{tourismConnect.title}</h3>
+        <div class="mod connect__text" data-reveal="slide">{[...tourismConnect.paragraphs, ...blank(tourismConnect.blankLines)].map((p) => <p>{p}</p>)}</div>
       </div>
     </div>
     <div class="row hide-desktop">
       <div class="col col-1-2 connect__image-col">
-        <div class="mod connect__image connect__image--mobile"><img src={tourismConnect.image} alt="" width="980" height="653" loading="lazy" /></div>
+        <div class="mod connect__image connect__image--mobile" data-reveal="slide"><img src={tourismConnect.image} alt="" width="980" height="653" loading="lazy" /></div>
       </div>
       <div class="col col-1-2 connect__text-col">
-        <h3 class="mod connect__title"><Lines text={tourismConnect.titleMobile} /></h3>
-        <div class="mod connect__text connect__text--mobile">{[...tourismConnect.paragraphs, ...blank(1)].map((p) => <p>{p}</p>)}</div>
+        <h3 class="mod connect__title" data-reveal="slide"><Lines text={tourismConnect.titleMobile} /></h3>
+        <div class="mod connect__text connect__text--mobile" data-reveal="slide">{[...tourismConnect.paragraphs, ...blank(1)].map((p) => <p>{p}</p>)}</div>
       </div>
     </div>
   </section>

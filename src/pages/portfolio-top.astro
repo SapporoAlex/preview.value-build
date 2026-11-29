@@ -42,7 +42,7 @@ const card = (c: (typeof categories)[number]) => ({
     </div>
   </section>
 
-  <!-- Desktop -->
+  <!-- Desktop (scroll animations as on the original: only the left-hand photos fade in) -->
   <section class="sec showcase hide-tablet hide-phone">
     <div class="row" aria-hidden="true"><div class="col col-4-4"></div></div>
     {
@@ -50,20 +50,20 @@ const card = (c: (typeof categories)[number]) => ({
         i % 2 === 0 ? (
           <div class="row showcase__row showcase__row--left">
             <div class="col col-1-2">
-              <div class="mod showcase__photo showcase__photo--a">
+              <div class="mod showcase__photo showcase__photo--a" data-reveal="fade">
                 <img src={c.image} alt="" width="416" height="277" loading="lazy" />
               </div>
             </div>
             <div class="col col-1-2">
-              <div class="mod line line--a" aria-hidden="true" />
-              <SlideCard class="mod showcase__card showcase__card--a" {...card(c)} />
+              <div class="mod line line--a" aria-hidden="true" data-reveal="line" style={`--reveal-duration: ${i === 0 ? 900 : 1100}ms; --reveal-delay: 700ms`} />
+              <SlideCard class="mod showcase__card showcase__card--a" {...card(c)} data-reveal="slide" />
             </div>
           </div>
         ) : (
           <div class="row showcase__row showcase__row--right">
             <div class="col col-1-2">
-              <div class="mod line line--b" aria-hidden="true" />
-              <SlideCard class="mod showcase__card showcase__card--b" {...card(c)} />
+              <div class="mod line line--b" aria-hidden="true" data-reveal="line" style="--reveal-duration: 1100ms; --reveal-delay: 700ms" />
+              <SlideCard class="mod showcase__card showcase__card--b" {...card(c)} data-reveal="slide" />
             </div>
             <div class="col col-1-2">
               <div class="mod showcase__photo showcase__photo--b">
@@ -81,12 +81,12 @@ const card = (c: (typeof categories)[number]) => ({
     {
       categories.map((c, i) => {
         const photo = (
-          <div class:list={['mod stack__photo', { 'stack__photo--right': i % 2 }]}>
+          <div class:list={['mod stack__photo', { 'stack__photo--right': i % 2 }]} data-reveal="fade">
             <img src={c.image} alt="" width="980" height="654" loading="lazy" />
           </div>
         );
-        const line = <div class:list={['mod line', i % 2 ? 'line--m-b' : 'line--m-a']} aria-hidden="true" />;
-        const slide = <SlideCard class:list={['mod stack__card', { 'stack__card--left': i % 2 }]} {...card(c)} />;
+        const line = <div class:list={['mod line', i % 2 ? 'line--m-b' : 'line--m-a']} aria-hidden="true" data-reveal="fade" style="--reveal-duration: 900ms; --reveal-delay: 700ms" />;
+        const slide = <SlideCard class:list={['mod stack__card', { 'stack__card--left': i % 2 }]} {...card(c)} data-reveal="slide" />;
         // Module arrangement per row, as on the original.
         if (i === 0)
           return (

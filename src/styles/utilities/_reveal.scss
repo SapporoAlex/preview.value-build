@@ -1,77 +1,153 @@
-@use '../abstracts' as *;
-
 // ==========================================================================
-// Scroll reveal animations
+// Scroll animations — a copy of the Divi entrance animations on the original
 //
-// Add `data-reveal="<type>"` to any element. src/scripts/reveal.ts adds the
-// `is-visible` class when the element scrolls into view.
+// Add `data-reveal="<type>"` to an element. src/scripts/reveal.ts adds
+// `is-visible` once any part of it scrolls into view, which starts the
+// animation (once). Settings match Divi's defaults: 1000ms, ease-in-out,
+// starting opacity 0, intensity 50%.
 //
-//   data-reveal="fade"      -> fades in
-//   data-reveal="up"        -> slides up from below + fades in (Divi "slideBottom")
-//   data-reveal="flip"      -> 3D flip into view (Divi "flip", About page headlines)
-//   data-reveal="line"      -> diagonal decorative line draws in
+//   fade       opacity 0 → 1                                 (Divi "fade")
+//   slide      rises from below while fading in               (Divi "slideBottom")
+//              distance: --reveal-distance (default 100% of its own height
+//              = intensity 50%; use 20% for intensity 10%)
+//   flip       tilts back 45° on the X axis, flips upright     (Divi "flip")
+//   fold       turned −45° on the Y axis, swings flat          (Divi "fold")
+//   bounce     scales 0.3 → 1.1 → 0.9 → 1 while fading in     (Divi "bounce")
+//   line       diagonal divider slides along itself + fades   (Divi "transformAnim"
+//              on the divider lines; angle from --line-angle or --angle)
 //
-// Optional: style="--reveal-delay: 200ms" to stagger items.
+// Per element overrides (inline style):
+//   --reveal-duration (default 1000ms), --reveal-delay (default 0ms),
+//   --reveal-ease (default ease-in-out), --reveal-distance (slide only)
 //
 // Elements are only hidden once JS has confirmed it is running
 // (html.js-reveal), so content is never lost if JavaScript fails.
 // ==========================================================================
 
-.js-reveal [data-reveal] {
-  transition:
-    opacity 0.9s $ease-out,
-    transform 0.9s $ease-out;
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-.js-reveal [data-reveal='fade']:not(.is-visible) {
+.js-reveal [data-reveal]:not(.is-visible) {
   opacity: 0;
 }
 
-.js-reveal [data-reveal='up']:not(.is-visible) {
-  opacity: 0;
-  transform: translateY(40px);
+.js-reveal [data-reveal].is-visible:not(.is-revealed) {
+  animation-duration: var(--reveal-duration, 1000ms);
+  animation-delay: var(--reveal-delay, 0ms);
+  animation-timing-function: var(--reveal-ease, ease-in-out);
+  animation-fill-mode: both;
 }
 
-.js-reveal [data-reveal='left']:not(.is-visible) {
-  opacity: 0;
-  transform: translateX(-40px);
+.js-reveal [data-reveal='fade'].is-visible:not(.is-revealed) {
+  animation-name: reveal-fade;
 }
 
-.js-reveal [data-reveal='right']:not(.is-visible) {
-  opacity: 0;
-  transform: translateX(40px);
+.js-reveal [data-reveal='slide'].is-visible:not(.is-revealed) {
+  animation-name: reveal-slide;
 }
 
-// 3D flip: tilts back from the top edge, then rotates flat while fading in.
-// Matches the Divi "flip" animation (1000ms, ease-in-out, 50% intensity).
-.js-reveal [data-reveal='flip'] {
-  transition:
-    opacity 1s ease-in-out,
-    transform 1s ease-in-out;
-  transition-delay: var(--reveal-delay, 0ms);
-  transform-origin: center center;
+.js-reveal [data-reveal='flip'].is-visible:not(.is-revealed) {
+  animation-name: reveal-flip;
 }
 
-.js-reveal [data-reveal='flip']:not(.is-visible) {
-  opacity: 0;
-  transform: perspective(2000px) rotateX(45deg);
+.js-reveal [data-reveal='fold'].is-visible:not(.is-revealed) {
+  animation-name: reveal-fold;
 }
 
-// Diagonal line: grows from one end.
-.js-reveal [data-reveal='line'] {
-  transition: transform 1.2s $ease-out, opacity 0.6s ease;
-  transform-origin: left center;
+.js-reveal [data-reveal='bounce'].is-visible:not(.is-revealed) {
+  animation-name: reveal-bounce;
 }
 
-.js-reveal [data-reveal='line']:not(.is-visible) {
-  opacity: 0;
-  transform: rotate(var(--line-angle, -38deg)) scaleX(0);
+.js-reveal [data-reveal='line'].is-visible:not(.is-revealed) {
+  animation-name: reveal-line;
+}
+
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes reveal-slide {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--reveal-distance, 100%), 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes reveal-flip {
+  from {
+    opacity: 0;
+    transform: perspective(2000px) rotateX(45deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(2000px) rotateX(0deg);
+  }
+}
+
+@keyframes reveal-fold {
+  from {
+    opacity: 0;
+    transform: perspective(2000px) rotateY(-45deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(2000px) rotateY(0deg);
+  }
+}
+
+@keyframes reveal-bounce {
+  0%,
+  20%,
+  40%,
+  60%,
+  80%,
+  to {
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+  0% {
+    opacity: 0;
+    transform: scale3d(0.3, 0.3, 0.3);
+  }
+  20% {
+    transform: scale3d(1.1, 1.1, 1.1);
+  }
+  40% {
+    transform: scale3d(0.9, 0.9, 0.9);
+  }
+  60% {
+    transform: scale3d(1.03, 1.03, 1.03);
+  }
+  80% {
+    transform: scale3d(0.97, 0.97, 0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+// The divider lines keep their own rotation; Divi slides them by one line
+// height "up" in their rotated direction while they fade in.
+@keyframes reveal-line {
+  from {
+    opacity: 0;
+    transform: scaleX(1.04) scaleY(1.04) translateY(-100%) rotateX(358deg) rotateZ(var(--line-angle, var(--angle, 142deg)));
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1.04) scaleY(1.04) rotateX(358deg) rotateZ(var(--line-angle, var(--angle, 142deg)));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .js-reveal [data-reveal] {
     opacity: 1 !important;
-    transform: none !important;
+    animation: none !important;
   }
 }

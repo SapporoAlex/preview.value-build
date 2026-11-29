@@ -26,18 +26,19 @@ const labelVars = [
 ]
   .filter(Boolean)
   .join('; ');
+
+// Without a url (company website gone) the card is not a link.
+const Tag = item.url ? 'a' : 'div';
+const link = item.url ? { href: item.url, target: '_blank', rel: 'noopener', 'aria-label': item.name } : {};
 ---
 
-<a
+<Tag
   class:list={['m-tile', `m-tile--${item.card}`, { 'm-tile--wide-shadow': item.wideShadow }, hide]}
-  href={item.url}
-  target="_blank"
-  rel="noopener"
   style={cardVars}
-  aria-label={item.name}
+  {...link}
 >
-  <span class="m-tile__logo">{item.logo && <img src={item.logo.src} alt="" loading="lazy" />}</span>
-</a>
+  <span class="m-tile__logo">{item.logo && <img src={item.logo.src} alt={item.url ? '' : item.name} loading="lazy" />}</span>
+</Tag>
 <div
   class:list={['m-tile__label', `m-tile__label--${item.labelStyle ?? 'stack'}`, { 'm-tile__label--flush': item.flushOnPhone }, hide]}
   style={labelVars}
@@ -46,8 +47,12 @@ const labelVars = [
 </div>
 
 <style lang="scss">
+  // Logo centred in the card (all cards have logos again, so the
+  // original per-card top paddings no longer line up).
   .m-tile {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     height: 140px;
     margin-bottom: var(--gap, 30px);
     padding: 20px 10px;
@@ -57,36 +62,21 @@ const labelVars = [
       box-shadow: 0 2px 18px rgba($color-black, 0.3);
     }
 
-    &--b {
-      padding: 75px 10px;
-
-      @include phone {
-        padding: 50px 10px 45px;
-      }
-    }
-
-    &--c {
-      padding: 75px 10px;
-
-      @include phone {
-        padding: 50px 10px 30px;
-      }
-    }
-
-    &--d {
-      padding: 75px 10px 40px;
-
-      @include phone {
-        padding: 50px 10px 35px;
-      }
-    }
+    // (Card types b/c/d used to differ only in top padding.)
 
     &--e {
       height: 83px;
+      padding-top: 10px;
+      padding-bottom: 10px;
+
+      img {
+        max-height: 60px;
+      }
     }
 
     &__logo {
       display: block;
+      width: 100%;
       max-width: var(--natural, none);
       margin: 0 auto;
       line-height: 0;
@@ -94,7 +84,9 @@ const labelVars = [
 
       img {
         width: 71%;
+        max-height: 100px;
         margin: 0 auto;
+        object-fit: contain;
       }
     }
 

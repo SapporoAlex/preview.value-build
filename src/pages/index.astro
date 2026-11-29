@@ -77,8 +77,8 @@ const [kudan, zappallas] = ipoTrackRecord;
   </section>
 
   <!-- "投資先IPO実績" pill -->
-  <section class="sec ipo-pill" data-reveal="fade">
-    <a class="row ipo-pill__link" href={ipo.href}>
+  <section class="sec ipo-pill">
+    <a class="row ipo-pill__link" href={ipo.href} data-reveal="bounce">
       <div class="col col-4-4">
         <p class="mod">{ipo.label}</p>
       </div>
@@ -88,26 +88,26 @@ const [kudan, zappallas] = ipoTrackRecord;
   <!-- IPO track record: desktop / tablet / phone layouts -->
   <section class="sec ipo">
     <div class="row row--flex ipo__row hide-tablet hide-phone">
-      <div class="col col-1-2"><IpoCard class="ipo__card ipo__card--d1" company={kudan} data-reveal="fade" /></div>
-      <div class="col col-1-2"><IpoCard class="ipo__card ipo__card--d2" company={zappallas} data-reveal="fade" /></div>
+      <div class="col col-1-2"><IpoCard class="ipo__card ipo__card--d1" company={kudan} data-reveal="slide" style="--reveal-distance: 20%" /></div>
+      <div class="col col-1-2"><IpoCard class="ipo__card ipo__card--d2" company={zappallas} data-reveal="slide" style="--reveal-distance: 20%" /></div>
     </div>
     <div class="row row--flex row--g1 ipo__row ipo__row--tablet hide-desktop hide-phone">
-      <div class="col col-1-2"><IpoCard class="ipo__card ipo__card--t1" company={kudan} tablet /></div>
-      <div class="col col-1-2"><IpoCard class="ipo__card ipo__card--t2" company={zappallas} tablet /></div>
+      <div class="col col-1-2"><IpoCard class="ipo__card ipo__card--t1" company={kudan} tablet data-reveal="slide" style="--reveal-distance: 20%" /></div>
+      <div class="col col-1-2"><IpoCard class="ipo__card ipo__card--t2" company={zappallas} tablet data-reveal="slide" style="--reveal-distance: 20%" /></div>
     </div>
     <div class="row ipo__row--phone hide-desktop hide-tablet">
-      <div class="col col-1-2"><IpoCard class="ipo__card ipo__card--p1" company={kudan} /></div>
-      <div class="col col-1-2"><IpoCard class="ipo__card ipo__card--p2" company={zappallas} /></div>
+      <div class="col col-1-2"><IpoCard class="ipo__card ipo__card--p1" company={kudan} data-reveal="slide" style="--reveal-distance: 20%" /></div>
+      <div class="col col-1-2"><IpoCard class="ipo__card ipo__card--p2" company={zappallas} data-reveal="slide" style="--reveal-distance: 20%" /></div>
     </div>
   </section>
 
   <!-- Navy band with links into the About page -->
-  <section class="sec tiles hide-phone">
+  <section class="sec tiles hide-phone" data-reveal="fade">
     <div class="row row--4col tiles__row">
       {
         aboutTiles.map((tile, i) => (
           <div class="col col-1-4">
-            <LinkTile class:list={['tiles__tile', { 'tiles__tile--narrow': i === 1 }]} title={tile.title} href={tile.href} newTab={tile.newTab} />
+            <LinkTile class:list={['tiles__tile', { 'tiles__tile--narrow': i === 1 }]} title={tile.title} href={tile.href} newTab={tile.newTab} data-reveal="slide" style="--reveal-distance: 20%" />
           </div>
         ))
       }
@@ -118,7 +118,7 @@ const [kudan, zappallas] = ipoTrackRecord;
       <div class="col col-4-4">
         {
           aboutTiles.map((tile, i) => (
-            <LinkTile class:list={['mod tiles__tile tiles__tile--phone', `tiles__tile--p${i + 1}`]} title={tile.titlePhone} href={tile.hrefPhone} />
+            <LinkTile class:list={['mod tiles__tile tiles__tile--phone', `tiles__tile--p${i + 1}`]} title={tile.titlePhone} href={tile.hrefPhone} data-reveal="slide" style="--reveal-distance: 20%" />
           ))
         }
       </div>
@@ -127,7 +127,7 @@ const [kudan, zappallas] = ipoTrackRecord;
 
   <!-- Portfolio capsule -->
   <section class="sec capsule">
-    <a class="row capsule__link" href={portfolioCapsule.href} data-reveal="fade">
+    <a class="row capsule__link" href={portfolioCapsule.href} data-reveal="bounce">
       <div class="col col-4-4">
         <p class="mod capsule__title">{portfolioCapsule.title}</p>
         <p class="mod capsule__subtitle">{portfolioCapsule.subtitle}</p>
