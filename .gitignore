@@ -21,3 +21,6 @@ Thumbs.db
 
 # client documents
 proposal/
+
+# files copied from the old WordPress site (reference only, never deployed)
+old-site/

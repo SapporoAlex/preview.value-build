@@ -173,7 +173,7 @@ export interface TechMobileItem {
 
 export const techMobile: { left: TechMobileItem[]; right: TechMobileItem[] } = {
   left: [
-    { name: 'Chronogist', url: 'https://www.chronowis.science/', card: 'a', cardGap: 10, label: '学術向け\nプラットフォーム', color: 'teal', labelPad: '10px 5px', labelPadPhone: '10px', labelHeight: 87, flushOnPhone: true },
+    { name: 'Chronogist', url: 'https://www.chronowis.science/', card: 'a', cardGap: 10, label: 'プラットフォーム', color: 'teal', labelPad: '10px 5px', labelPadPhone: '10px', labelHeight: 87, flushOnPhone: true },
     { name: 'CO&CO', url: 'https://coandco.jp/', logo: logos.co, card: 'a', label: '教育\nコミュニティ', color: 'orange', labelPad: '10px 15px' },
     { name: 'Far Yeast Brewing', url: 'https://faryeast.com/', card: 'a', cardGap: 10, label: '飲料製造業', color: 'teal', labelPad: '10px 0', flushOnPhone: true },
     { name: 'Job Lab', url: 'https://job-lab.co.jp/', logo: logos.joblab, card: 'a', label: '人事プラットフォーム\nコンサルティング', color: 'orange', labelPad: '10px 5px' },
