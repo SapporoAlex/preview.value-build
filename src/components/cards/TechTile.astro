@@ -1,82 +1,108 @@
 ---
-// Company tile on the Technologies & Lifestyle page, desktop layout:
-// a white card with a soft shadow (logo inside, if there is one) and a
-// coloured label pill below. Per-card spacing comes from the data.
-import type { TechCard } from '@data/portfolio';
+// Company tile on the Technologies & Lifestyle page: a white card with a soft
+// shadow and the logo centred in it, then a coloured label pill. The page
+// lays the tiles out in a grid; every card and every pill has the same
+// height so rows line up on all screen sizes.
+import type { TechCompany } from '@data/portfolio';
 import Lines from '@components/ui/Lines.astro';
 
 interface Props {
-  company: TechCard;
+  company: TechCompany;
 }
 
 const { company: c } = Astro.props;
-const [padTop, padBottom] = c.pad ?? [25, 20];
-const compact = c.compact || c.label.includes('\n');
-const vars = [
-  `--pt: ${padTop}px`,
-  `--pb: ${padBottom}px`,
-  c.padX !== undefined && `--px: ${c.padX}px`,
-  c.height && `--h: ${c.height}px`,
-  c.gap && `--gap: ${c.gap}px`,
-  c.logo && `--natural: ${c.logo.natural}px`,
-  c.logo?.width && `--logo-w: ${c.logo.width}%`,
-]
-  .filter(Boolean)
-  .join('; ');
+const vars = [c.logo && `--natural: ${c.logo.natural}px`, c.logo?.width && `--logo-w: ${c.logo.width}%`].filter(Boolean).join('; ');
 
 // Without a url (company website gone) the card is not a link.
 const Tag = c.url ? 'a' : 'div';
 const link = c.url ? { href: c.url, target: '_blank', rel: 'noopener', 'aria-label': c.name } : {};
 ---
 
-<Tag class="tech-tile" style={vars} {...link}>
-  <span class="tech-tile__logo">{c.logo && <img src={c.logo.src} alt={c.url ? '' : c.name} loading="lazy" />}</span>
-</Tag>
-<p class:list={['tech-tile__label', `tech-tile__label--${c.color}`, { 'tech-tile__label--compact': compact }]} style={vars}>
-  <Lines text={c.label} />
-</p>
+<div class="tech-item">
+  <Tag class="tech-tile" style={vars || undefined} {...link}>
+    <span class="tech-tile__logo">
+      {c.logo && <img src={c.logo.src} alt={c.url ? '' : c.name} loading="lazy" />}
+      {c.logoText && <span class="tech-tile__logo-text">{c.logoText}</span>}
+    </span>
+  </Tag>
+  <p class:list={['tech-tile__label', `tech-tile__label--${c.color}`]}>
+    <span><Lines text={c.label} /></span>
+  </p>
+</div>
 
 <style lang="scss">
-  // All cards share one height (the bottom rows' 156px) with the logo centred,
-  // so the label pills line up now that the cards have logos again.
+  .tech-item {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
   .tech-tile {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: var(--h, 156px);
-    padding: var(--pt) var(--px, 20px) var(--pb);
+    height: 156px;
+    padding: 20px;
+    background: $color-white;
     box-shadow: 0 2px 12px rgba($color-black, 0.3);
 
-    // Logo: 71% of the card width, but never wider than 71% of the file
-    // itself (Divi behaviour). An empty logo slot still takes up 17px.
+    @include tablet-down {
+      height: 140px;
+      padding: 15px 10px;
+    }
+
+    // Logo: 71% of the card width (or the logo's own `width`), never wider
+    // than the file itself and never taller than the card.
     &__logo {
       display: block;
       width: 100%;
       max-width: var(--natural, none);
-      min-height: 17px;
-      margin: 0 auto;
       line-height: 0;
       filter: saturate(0%);
 
       img {
         width: var(--logo-w, 71%);
-        max-height: 100px; // keeps tall logos (Venturous) inside the card
+        max-height: 100px;
         margin: 0 auto;
         object-fit: contain;
+
+        @include tablet-down {
+          max-height: 90px;
+        }
       }
     }
 
+    // Text-only logo (e.g. ウタゴエ株式会社, as in the company's own header).
+    &__logo-text {
+      display: block;
+      @include font($font-body, 15px, 700, 1.4, 0);
+      color: #333;
+      text-align: center;
+
+      @include phone {
+        font-size: 13px;
+      }
+    }
+
+    // Label pill: at least two lines high, and stretched to the tallest pill
+    // in its grid row, so all pills in a row match.
     &__label {
-      margin: var(--gap, 18px) 0 5px;
-      border-radius: 17px;
-      @include font($font-accent, 12px, 300, null, 1px);
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      margin: 18px 0 0;
+      padding: 5px 4px;
+      border-radius: 25px;
+      @include font($font-accent, 12px, 300, 1.5em, 0.5px);
       color: $color-white;
       text-align: center;
 
-      &--compact {
-        padding: 5px 0;
-        border-radius: 25px;
-        line-height: 1.5em;
+      @include phone {
+        padding: 5px 4px;
+        font-size: 11px;
+        letter-spacing: 0;
       }
 
       &--navy {

@@ -1,12 +1,12 @@
 ---
-// Technologies & Lifestyle. Desktop and tablet/phone use different layouts
-// and slightly different company lists, as on the original (see the data file).
+// Technologies & Lifestyle. The companies are shown in one grid on every
+// screen size: 5 columns on wide screens (4 below 1200px), 3 on tablets,
+// 2 on phones.
 import BaseLayout from '@layouts/BaseLayout.astro';
 import PageBanner from '@components/ui/PageBanner.astro';
 import TechTile from '@components/cards/TechTile.astro';
-import TechMobileTile from '@components/cards/TechMobileTile.astro';
 import OtherCategories from '@components/sections/OtherCategories.astro';
-import { techDesktop, techOverseasDesktop, techMobile, techOverseasMobile } from '@data/portfolio';
+import { techJapan, techOverseas } from '@data/portfolio';
 
 const intro =
   'バリュービルドでは、長年にわたり、IT関連企業への投資を積極的に行なっています。すでに上場を果たした企業もあり、海外のIT関連ファンドも含め、幅広いネットワークを築いてきました。また、IT関連企業だけではなく、製造業や福祉事業などの人々の生活に欠かせない分野にも投資を行なっています。「仕事は社会貢献である」という観点から、人々にとってなくてはならない産業、また、世の中の課題を解決する革新的なアイデアに注目しています。';
@@ -36,40 +36,20 @@ const intro =
       <div class="col col-4-4"><h2 class="mod companies__label">In Japan</h2></div>
     </div>
 
-    <!-- Desktop: rows of five -->
-    {
-      techDesktop.map((row, r) => (
-        <div class:list={['row tech-row hide-tablet hide-phone', { 'tech-row--first': r === 0 }]}>
-          {row.map((company) => (
-            <div class:list={['col tech-col', { 'tech-col--no-gutter': company.noGutter }]}>
-              <TechTile company={company} />
-            </div>
-          ))}
-          {row.length < 5 && <div class="col tech-col" />}
-        </div>
-      ))
-    }
-
-    <!-- Tablet + phone: two columns -->
-    <div class="row row--flex tech-m hide-desktop">
-      <div class="col col-1-2 tech-m__col tech-m__col--left">{techMobile.left.map((item) => <TechMobileTile item={item} />)}</div>
-      <div class="col col-1-2 tech-m__col tech-m__col--right">{techMobile.right.map((item) => <TechMobileTile item={item} />)}</div>
+    <div class="row">
+      <div class="col col-4-4">
+        <div class="tech-grid">{techJapan.map((company) => <TechTile company={company} />)}</div>
+      </div>
     </div>
 
     <div class="row companies__head companies__head--overseas">
       <div class="col col-4-4"><h2 class="mod companies__label">Overseas</h2></div>
     </div>
-    <div class="row tech-row hide-tablet hide-phone">
-      {techOverseasDesktop.map((company) => <div class="col tech-col"><TechTile company={company} /></div>)}
+    <div class="row">
+      <div class="col col-4-4">
+        <div class="tech-grid">{techOverseas.map((company) => <TechTile company={company} />)}</div>
+      </div>
     </div>
-    {
-      techOverseasMobile.map(([left, right]) => (
-        <div class="row row--flex tech-m hide-desktop">
-          <div class="col col-1-2 tech-m__col tech-m__col--left"><TechMobileTile item={left} /></div>
-          <div class="col col-1-2 tech-m__col tech-m__col--right"><TechMobileTile item={right} /></div>
-        </div>
-      ))
-    }
   </section>
 
   <OtherCategories
@@ -176,34 +156,24 @@ const intro =
     }
   }
 
-  // Desktop rows: five 17.6% columns with 3% gutters.
-  .tech-row {
-    &--first {
-      width: 100%;
-    }
-  }
+  // One grid for every screen size: equal columns, equal gaps.
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 40px 3%;
+    margin-top: 20px;
 
-  .tech-col {
-    @include desktop {
-      width: 17.6%;
-      margin-right: 3%;
-
-      &:last-child,
-      &--no-gutter {
-        margin-right: 0;
-      }
-    }
-  }
-
-  // Tablet/phone: two columns sharing one line, 3% gutter.
-  .tech-m {
-    &__col--left {
-      margin-right: 3%;
-      padding-right: 9px;
+    @media (min-width: 981px) and (max-width: 1199px) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
-    &__col--right {
-      padding-left: 9px;
+    @include tablet {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @include phone {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 30px 18px;
     }
   }
 </style>
