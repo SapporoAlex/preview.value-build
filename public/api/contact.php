@@ -102,6 +102,7 @@ if ($errors) {
 }
 
 // --- Build & send the email -------------------------------------------------
+date_default_timezone_set('Asia/Tokyo');
 mb_language('uni');
 mb_internal_encoding('UTF-8');
 

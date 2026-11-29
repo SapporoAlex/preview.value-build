@@ -8,7 +8,7 @@
 
 return [
     // Where enquiries are delivered. Several addresses: separate with commas.
-    'recipient' => 'all@value-build.com',
+    'recipient' => 'aya@value-build.com',
 
     // The "From" address. Use an address on the SAME domain as the website,
     // otherwise many hosts / mail providers will reject or spam-folder it.
